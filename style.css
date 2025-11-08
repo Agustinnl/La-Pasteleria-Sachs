@@ -1,0 +1,193 @@
+/* ===================================================================
+   style.css • Dulce Tentación - Galería
+   Paleta: pastel rosa/crema/dorado - Animaciones profesionales
+   =================================================================== */
+
+/* ==== Root palette ==== */
+:root{
+  --bg-cream: #fff8f2;
+  --accent-pink: #ff9fc1;
+  --accent-rose: #ff6f9a;
+  --accent-gold: #ffd57a;
+  --accent-soft: #fff1e6;
+  --text: #3b2d2f;
+  --muted: #7a6f6f;
+  --glass: rgba(255,255,255,0.8);
+  --shadow-strong: 0 30px 80px rgba(16,24,40,0.12);
+  --smooth: cubic-bezier(.2,.9,.27,1);
+  --max-width: 1250px;
+}
+
+/* ==== Base reset ==== */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background: linear-gradient(180deg, #fff6f8 0%, #fffaf0 60%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* ==== Container ==== */
+.container{
+  width:calc(100% - 48px);
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:30px 0;
+}
+
+/* ==== Header ==== */
+.site-header{
+  position:fixed; top:12px; left:0; right:0;
+  display:flex; justify-content:center; z-index:60;
+  pointer-events:none;
+}
+.header-inner{
+  width:calc(100% - 48px); max-width:var(--max-width);
+  display:flex;align-items:center;justify-content:space-between;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+  padding:10px 18px; border-radius:16px; box-shadow:0 6px 30px rgba(0,0,0,0.06);
+  pointer-events:auto;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-emoji{font-size:26px}
+.brand-name{font-family:"Playfair Display", serif; font-weight:700; color:var(--accent-rose); font-size:18px}
+
+/* nav */
+.main-nav{display:flex; gap:18px; align-items:center}
+.main-nav .nav-link{
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 12px;
+  border-radius:10px;
+  transition: all .25s var(--smooth);
+}
+.main-nav .nav-link:hover{ color:#fff; background: linear-gradient(90deg,var(--accent-rose),var(--accent-pink)); box-shadow:0 10px 30px rgba(255,111,154,0.12);}
+
+/* ==== Hero ==== */
+.hero-section{
+  min-height:70vh; padding-top:110px; position:relative; overflow:visible;
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-inner{display:flex; gap:28px; align-items:center; justify-content:space-between; width:100%}
+.hero-text{flex:1; max-width:56%}
+.hero-title{
+  font-family:"Playfair Display", serif; font-size:48px; line-height:1;
+  background: linear-gradient(90deg,var(--accent-rose),var(--accent-pink));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:12px; transform-origin:left center;
+  animation: heroIn 1s cubic-bezier(.2,.9,.27,1);
+}
+@keyframes heroIn { from {opacity:0; transform: translateY(12px) scale(.98)} to{opacity:1; transform:none} }
+.hero-sub{color:var(--muted); font-size:1.05rem; margin-bottom:18px}
+.hero-cta{display:flex; gap:12px}
+.btn{
+  border:none; cursor:pointer; font-weight:700; border-radius:12px; padding:12px 18px;
+  transition: transform .22s var(--smooth), box-shadow .22s var(--smooth);
+}
+.btn-primary{
+  background: linear-gradient(90deg,var(--accent-rose),var(--accent-pink)); color:white; box-shadow:0 16px 48px rgba(255,111,154,0.14);
+}
+.btn-primary:hover{ transform: translateY(-6px); box-shadow: 0 30px 80px rgba(255,111,154,0.18) }
+.btn-ghost{
+  background:transparent; border:2px solid rgba(0,0,0,0.06); color:var(--text);
+}
+.hero-visual{width:420px; display:flex; gap:12px; align-items:center; justify-content:center}
+.visual-card{
+  width:130px; height:160px; border-radius:14px; background-size:cover; background-position:center;
+  box-shadow: var(--shadow-strong); transform-origin:center; transition: transform .35s var(--smooth);
+}
+.v1{background-image:linear-gradient(180deg, rgba(255,255,255,0.45), transparent), url('img/torta1.jpg'); transform: rotate(-6deg) translateY(6px)}
+.v2{background-image:linear-gradient(180deg, rgba(255,255,255,0.45), transparent), url('img/torta2.jpg'); transform: rotate(4deg) translateY(-6px)}
+.v3{background-image:linear-gradient(180deg, rgba(255,255,255,0.45), transparent), url('img/torta3.jpg'); transform: rotate(-2deg) translateY(0)}
+
+/* tiny floating */
+.visual-card{ animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty{ 0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)} }
+
+/* ==== Gallery ==== */
+.gallery-section{ padding:40px 0 90px; margin-top:10px }
+.gallery-head{ text-align:center; margin-bottom:18px }
+#galeria h2{ font-family:"Playfair Display",serif; color:var(--accent-rose); font-size:28px; margin-bottom:6px }
+.gallery-desc{ color:var(--muted); }
+
+.grid{
+  display:grid; gap:22px;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media(max-width:1100px){ .grid{ grid-template-columns: repeat(2,1fr) } }
+@media(max-width:700px){ .grid{ grid-template-columns: 1fr } }
+
+/* ==== 👇 NUEVO BLOQUE MEJORADO ==== */
+.card{
+  border-radius:18px; overflow:hidden; background:linear-gradient(180deg, #ffffff, var(--accent-soft));
+  box-shadow: 0 12px 34px rgba(16,24,40,0.08);
+  transform: translateY(20px); opacity:0; transition: transform .55s var(--smooth), box-shadow .45s var(--smooth), opacity .45s;
+  cursor:pointer; will-change:transform;
+  border: 1px solid rgba(255,255,255,0.6);
+}
+.card:focus{ outline:4px solid rgba(255,159,193,0.12); outline-offset:6px; transform:translateY(-6px) scale(1.01) }
+
+.card-media{
+  width:100%;
+  height:520px; /* 🔥 ahora mucho más grande */
+  overflow:hidden;
+  position:relative;
+}
+.card-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition: transform .6s var(--smooth), filter .6s var(--smooth);
+  display:block;
+  border-top:4px solid var(--accent-pink);
+  border-bottom:4px solid var(--accent-pink);
+  border-radius:10px;
+}
+.card:hover .card-media img{
+  transform: scale(1.1);
+  filter: brightness(1.1) saturate(1.15);
+}
+
+/* ==== Info ==== */
+.card-info{ padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px }
+.cake-name{ font-weight:700; color:var(--accent-rose) }
+.cake-price{ font-weight:900; color:var(--accent-gold) }
+
+.card.tilt{ transform-origin:center center }
+.card.tour-highlight{ box-shadow:0 40px 120px rgba(255,159,193,0.12); transform: translateY(-18px) scale(1.04) !important; border: 1px solid rgba(255,159,193,0.06) }
+.card.inview{ opacity:1; transform: translateY(0) }
+
+/* ==== Lightbox ==== */
+.lightbox{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(12,10,12,0.6); z-index:140; opacity:0; pointer-events:none; transition: opacity .28s }
+.lightbox.open{ opacity:1; pointer-events:auto }
+.lb-inner{ display:flex; align-items:center; gap:16px; width:90%; max-width:1100px; transform: translateY(12px); transition: transform .32s var(--smooth) }
+.lightbox.open .lb-inner{ transform:none }
+.lb-figure{ background: #fff; padding:18px; border-radius:12px; display:flex; gap:18px; align-items:center; box-shadow:var(--shadow-strong) }
+.lb-img{ max-width:560px; max-height:72vh; object-fit:contain; border-radius:8px }
+.lb-caption{ max-width:360px }
+.lb-title{ margin:0; font-size:20px; font-weight:800; color:var(--text) }
+.lb-price{ margin-top:6px; font-weight:900; color:var(--accent-gold) }
+.lb-close{ position:absolute; top:22px; right:22px; background:transparent; border:none; color:white; font-size:22px; cursor:pointer }
+
+/* ==== Confetti ==== */
+.confetti-canvas{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+/* ==== Animaciones extras ==== */
+@keyframes floatSlow { 0%{transform:translateY(0)} 50%{transform:translateY(-12px)} 100%{transform:translateY(0)} }
+@keyframes glow { 0%{box-shadow:0 6px 20px rgba(255,111,154,0.06)} 50%{box-shadow:0 20px 60px rgba(255,159,193,0.12)} 100%{box-shadow:0 6px 20px rgba(255,111,154,0.06)} }
+
+/* ==== Responsive ==== */
+@media(max-width:900px){
+  .hero-inner{ flex-direction:column; align-items:flex-start; gap:16px }
+  .hero-visual{ display:none }
+  .card-media{ height:380px } /* 🔥 más grande también en móviles */
+  .header-inner{ padding:8px 12px }
+}
+
+/* Accesibilidad */
+:focus{ outline-offset:3px }
